@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card" style="max-width:640px; margin:0 auto;">
+    {% if cliente %}
+      <h2>Editar cliente</h2>
+      <p style="margin-top:0.2rem; font-size:0.85rem; color:#9ca3af;">
+          Actualiza los datos de la empresa que consume servicios de RíoData Center.
+      </p>
+      <form action="{{ url_for('editar_cliente', cliente_id=cliente.id) }}" method="post">
+    {% else %}
+      <h2>Nuevo cliente</h2>
+      <p style="margin-top:0.2rem; font-size:0.85rem; color:#9ca3af;">
+          Registra una nueva empresa que alojará sus sistemas en tu datacenter.
+      </p>
+      <form action="{{ url_for('nuevo_cliente') }}" method="post">
+    {% endif %}
+
+        <div class="form-field">
+            <label>Nombre de la empresa *</label><br>
+            <input type="text" name="nombre_empresa" required
+                   value="{{ cliente.nombre_empresa if cliente else '' }}">
+        </div>
+
+        <div class="form-field">
+            <label>Persona de contacto</label><br>
+            <input type="text" name="contacto"
+                   placeholder="Ejemplo: Ana López (TI)"
+                   value="{{ cliente.contacto if cliente else '' }}">
+        </div>
+
+        <div class="form-field">
+            <label>Correo de contacto</label><br>
+            <input type="email" name="correo"
+                   placeholder="ti@empresa.com"
+                   value="{{ cliente.correo if cliente else '' }}">
+        </div>
+
+        <div class="form-field">
+            <label>Plan contratado</label><br>
+            <input type="text" name="plan"
+                   placeholder="Ej: VPS Básico, Cloud Pro, Odoo + Nextcloud"
+                   value="{{ cliente.plan if cliente else '' }}">
+        </div>
+
+        <div class="form-field">
+            <label>Estado</label><br>
+            <select name="estado">
+                {% set valor_estado = cliente.estado if cliente else 'Activo' %}
+                <option value="Activo" {% if valor_estado == 'Activo' %}selected{% endif %}>Activo</option>
+                <option value="Suspendido" {% if valor_estado == 'Suspendido' %}selected{% endif %}>Suspendido</option>
+                <option value="Cancelado" {% if valor_estado == 'Cancelado' %}selected{% endif %}>Cancelado</option>
+            </select>
+        </div>
+
+        <div style="margin-top:1rem;">
+            <button type="submit" class="btn">
+                {% if cliente %}Guardar cambios{% else %}Crear cliente{% endif %}
+            </button>
+            <a href="{{ url_for('listar_clientes') }}" class="btn btn-secondary">Cancelar</a>
+        </div>
+    </form>
+</div>
+{% endblock %}

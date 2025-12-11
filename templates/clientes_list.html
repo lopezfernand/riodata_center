@@ -1,0 +1,119 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="stats-grid">
+    <div class="stat-card">
+        <div class="stat-label">Clientes totales</div>
+        <div class="stat-value">{{ total_clientes }}</div>
+        <div class="stat-extra">Empresas registradas en la base de datos de Render.</div>
+    </div>
+
+    <div class="stat-card">
+        <div class="stat-label">Por estado</div>
+        <div class="stat-extra">
+            <span class="stat-pill">Activos: {{ total_activos }}</span>
+        </div>
+        <div class="stat-extra" style="margin-top:0.25rem;">
+            <span class="stat-pill">Suspendidos: {{ total_suspendidos }}</span>
+        </div>
+        <div class="stat-extra" style="margin-top:0.25rem;">
+            <span class="stat-pill">Cancelados: {{ total_cancelados }}</span>
+        </div>
+    </div>
+
+    <div class="stat-card">
+        <div class="stat-label">Integración</div>
+        <div class="stat-extra">
+            <span class="stat-pill">API REST · /api/clientes</span>
+        </div>
+        <div class="stat-extra" style="margin-top:0.4rem;">
+            Ideal para que otros servicios del clúster (Odoo, Nextcloud, etc.) consulten clientes.
+        </div>
+    </div>
+</div>
+
+<div class="card">
+    <div style="display:flex; justify-content: space-between; align-items:flex-start; gap:1rem; flex-wrap:wrap;">
+        <div>
+            <h2 style="margin:0;">Clientes de RíoData Center</h2>
+            <p style="margin:0.2rem 0 0; font-size:0.85rem; color:#9ca3af;">
+                Administra las empresas que consumen infraestructura del datacenter (VPS, nube privada, ERP, APIs).
+            </p>
+        </div>
+        <a href="{{ url_for('nuevo_cliente') }}" class="btn">+ Nuevo cliente</a>
+    </div>
+
+    <!-- Filtros -->
+    <form method="get" action="{{ url_for('listar_clientes') }}"
+          style="margin-top:1rem; display:flex; gap:0.6rem; flex-wrap:wrap; align-items:flex-end;">
+        <div class="form-field" style="max-width:260px;">
+            <label>Buscar por empresa o contacto</label><br>
+            <input type="text" name="q" placeholder="Ej: Banco Río, Juan Pérez"
+                   value="{{ q }}">
+        </div>
+
+        <div class="form-field">
+            <label>Estado</label><br>
+            <select name="estado">
+                <option value="todos" {% if estado_filtro == 'todos' %}selected{% endif %}>Todos</option>
+                <option value="Activo" {% if estado_filtro == 'Activo' %}selected{% endif %}>Activo</option>
+                <option value="Suspendido" {% if estado_filtro == 'Suspendido' %}selected{% endif %}>Suspendido</option>
+                <option value="Cancelado" {% if estado_filtro == 'Cancelado' %}selected{% endif %}>Cancelado</option>
+            </select>
+        </div>
+
+        <div>
+            <button type="submit" class="btn">Aplicar filtros</button>
+        </div>
+    </form>
+
+    {% if clientes %}
+      <table>
+          <thead>
+              <tr>
+                  <th>ID</th>
+                  <th>Empresa</th>
+                  <th>Contacto</th>
+                  <th>Correo</th>
+                  <th>Plan</th>
+                  <th>Estado</th>
+                  <th style="width:190px;">Acciones</th>
+              </tr>
+          </thead>
+          <tbody>
+              {% for c in clientes %}
+                  <tr>
+                      <td>{{ c.id }}</td>
+                      <td>{{ c.nombre_empresa }}</td>
+                      <td>{{ c.contacto or "-" }}</td>
+                      <td>{{ c.correo or "-" }}</td>
+                      <td>
+                          {% if c.plan %}
+                            <span class="pill pill-muted">{{ c.plan }}</span>
+                          {% else %}
+                            -
+                          {% endif %}
+                      </td>
+                      <td>
+                          <span class="pill">
+                              {{ c.estado }}
+                          </span>
+                      </td>
+                      <td>
+                          <a href="{{ url_for('editar_cliente', cliente_id=c.id) }}" class="btn btn-secondary">Editar</a>
+                          <form action="{{ url_for('eliminar_cliente', cliente_id=c.id) }}" method="post" class="inline" onsubmit="return confirm('¿Eliminar este cliente del panel?');">
+                              <button type="submit" class="btn btn-danger">Eliminar</button>
+                          </form>
+                      </td>
+                  </tr>
+              {% endfor %}
+          </tbody>
+      </table>
+    {% else %}
+      <div class="empty-state">
+          <h3>Sin clientes que coincidan con el filtro</h3>
+          <p>Prueba limpiando la búsqueda o cambiando el estado seleccionado.</p>
+      </div>
+    {% endif %}
+</div>
+{% endblock %}

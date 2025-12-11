@@ -1,0 +1,89 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card">
+  <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:1rem; flex-wrap:wrap;">
+    <div>
+      <h2 style="margin-top:0;">RíoData Center</h2>
+      <p style="margin-top:0.2rem; font-size:0.82rem; color:#9ca3af;">
+        Centro de datos orientado a pymes que necesitan hospedar sus aplicaciones, archivos y sistemas de gestión
+        en la nube sin preocuparse por la infraestructura.
+      </p>
+      <div style="margin-top:0.5rem; display:flex; gap:0.4rem; flex-wrap:wrap;">
+        <span class="stat-pill">Infraestructura como servicio (IaaS)</span>
+        <span class="stat-pill">Contenedores Docker</span>
+        <span class="stat-pill">PostgreSQL gestionado</span>
+      </div>
+    </div>
+    <div style="text-align:right; font-size:0.78rem; color:#9ca3af;">
+      <div style="margin-bottom:0.2rem;">Estado del proyecto</div>
+      <div style="display:flex; gap:0.35rem; flex-wrap:wrap; justify-content:flex-end;">
+        <span class="pill pill-muted">App Web ✅</span>
+        <span class="pill pill-muted">API REST ✅</span>
+        <span class="pill pill-muted">Nextcloud ⏳</span>
+        <span class="pill pill-muted">Odoo ⏳</span>
+        <span class="pill pill-muted">Netdata ⏳</span>
+      </div>
+    </div>
+  </div>
+
+  <div style="margin-top:1.2rem; display:grid; grid-template-columns: minmax(0,2fr) minmax(0,1.4fr); gap:1.5rem;">
+      <!-- Columna izquierda: descripción y enlaces -->
+      <div>
+          <h3 style="margin-top:0;">¿Qué ofrecemos?</h3>
+          <ul style="font-size:0.9rem; color:#9ca3af; padding-left:1.2rem; margin-top:0.4rem;">
+              <li>Hospedaje de aplicaciones web y APIs en contenedores Docker sobre infraestructura IaaS.</li>
+              <li>Nube privada para archivos de la empresa usando plataformas tipo Nextcloud.</li>
+              <li>Implementación de ERP de código abierto (Odoo) sobre nuestra infraestructura.</li>
+              <li>Monitoreo del clúster y de los servicios con herramientas especializadas (por ejemplo Netdata).</li>
+          </ul>
+
+          <h3 style="margin-top:1.1rem;">Plataformas de RíoData Center</h3>
+          <p style="font-size:0.86rem; color:#9ca3af; margin-top:0.2rem;">
+              Desde esta página se puede acceder a las distintas plataformas alojadas en el clúster.
+              Por ahora ya está disponible el panel interno de clientes y la API de integración.
+          </p>
+
+          <div style="margin-top:0.6rem; display:flex; flex-wrap:wrap; gap:0.5rem;">
+              <a href="{{ url_for('listar_clientes') }}" class="btn">
+                  Panel de clientes (CRUD)
+              </a>
+              <a href="{{ url_for('api_clientes') }}" class="btn btn-secondary" target="_blank">
+                  API de clientes (JSON)
+              </a>
+          </div>
+
+          <p style="font-size:0.8rem; color:#6b7280; margin-top:0.7rem;">
+              Próximamente se agregarán enlaces directos a Nextcloud, Odoo y Netdata con sus
+              respectivos subdominios y certificados HTTPS, cuando se desplieguen en el clúster Docker Swarm.
+          </p>
+      </div>
+
+      <!-- Columna derecha: infraestructura lógica -->
+      <div>
+          <h3 style="margin-top:0;">Infraestructura (vista lógica)</h3>
+          <p style="font-size:0.86rem; color:#9ca3af; margin-top:0.2rem;">
+              El objetivo es ejecutar RíoData Center sobre un proveedor IaaS como DigitalOcean,
+              utilizando un clúster Docker Swarm para orquestar los servicios de la empresa:
+          </p>
+          <ul style="font-size:0.84rem; color:#9ca3af; padding-left:1.2rem; margin-top:0.3rem;">
+              <li><strong>Nodo manager:</strong> coordina el estado del clúster y el despliegue de servicios.</li>
+              <li><strong>Workers:</strong> ejecutan contenedores de la app web, API, Nextcloud, Odoo, etc.</li>
+              <li><strong>Base de datos externa:</strong> PostgreSQL alojado en Render, compartido por la app web y la API.</li>
+          </ul>
+
+          <h4 style="margin-top:0.9rem; font-size:0.9rem;">Flujo básico de uso</h4>
+          <ol style="font-size:0.84rem; color:#9ca3af; padding-left:1.2rem; margin-top:0.3rem;">
+              <li>El cliente contrata un plan en RíoData Center.</li>
+              <li>Se registra en el panel de clientes (CRUD) y queda almacenado en PostgreSQL.</li>
+              <li>Otros sistemas (Nextcloud, Odoo, etc.) consultan los datos del cliente mediante la API.</li>
+          </ol>
+
+          <div style="margin-top:0.8rem; padding:0.75rem; border-radius:0.75rem; border:1px dashed rgba(148,163,184,0.6); font-size:0.82rem; color:#9ca3af;">
+              Esta página funciona como la “portada” de la empresa y, en producción, se
+              configurará en el dominio principal. Desde aquí se centralizarán los accesos
+              a todos los servicios desplegados en el clúster.
+          </div>
+      </div>
+  </div>
+</div>
+{% endblock %}
